@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cw3gyw3e8ex45"]
+
+[ext_resource type="BoxMesh" uid="uid://ceaek15vc886" path="res://Reasources/Hand.tres" id="1_du3ax"]
+[ext_resource type="Material" uid="uid://dsk373n3pvyct" path="res://Reasources/Skin.tres" id="2_fnf3k"]
+
+[node name="Melee" type="MeshInstance3D" unique_id=2081263849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72836167, -0.121756315, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1788644041]
+transform = Transform3D(-8.742278e-08, 0, 0.356, 0, 0.351, 0, -2, 0, -1.5561254e-08, -1.704079, 0, 0.4302497)
+mesh = ExtResource("1_du3ax")
+surface_material_override/0 = ExtResource("2_fnf3k")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=97044192]
+transform = Transform3D(-8.742278e-08, 0, 0.356, 0, 0.351, 0, -2, 0, -1.5561254e-08, -0.46573216, 0, 0.4302497)
+mesh = ExtResource("1_du3ax")
+surface_material_override/0 = ExtResource("2_fnf3k")

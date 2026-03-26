@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cht0mmlb2fw8i"]
+
+[ext_resource type="Script" uid="uid://df3de36mv4fsj" path="res://Controller/Components/PlayerController.gd" id="1_i3pqv"]
+[ext_resource type="Script" uid="uid://bwcbrh4fiq4i7" path="res://Controller/Components/CaptureMouse.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://jx21rlavh76x" path="res://Controller/Components/WeaponComponents.gd" id="3_2hs0m"]
+[ext_resource type="Script" uid="uid://0kxkmkt4hmwp" path="res://Controller/Components/CameraController.gd" id="3_i3pqv"]
+[ext_resource type="Resource" uid="uid://dh77qrhhia2c7" path="res://Reasources/new_resource.tres" id="4_1jxqw"]
+[ext_resource type="Script" uid="uid://e0ma433g7uqj" path="res://Scripts/Weapon.gd" id="4_2hs0m"]
+[ext_resource type="PackedScene" uid="uid://cw3gyw3e8ex45" path="res://Reasources/melee.tscn" id="6_1jxqw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
+
+[sub_resource type="Resource" id="Resource_2hs0m"]
+script = ExtResource("4_2hs0m")
+weapon_name = "Test"
+dammage = 12.0
+max_ammo = 100000000
+weapon_Scene = ExtResource("6_1jxqw")
+metadata/_custom_type_script = "uid://e0ma433g7uqj"
+
+[node name="Player" type="CharacterBody3D" unique_id=384661925 node_paths=PackedStringArray("Cam")]
+script = ExtResource("1_i3pqv")
+Cam = NodePath("Piviot/Camera3D")
+metadata/_custom_type_script = "uid://df3de36mv4fsj"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1901814479]
+mesh = SubResource("CapsuleMesh_sh265")
+surface_material_override/0 = SubResource("StandardMaterial3D_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1849720731]
+shape = SubResource("CapsuleShape3D_onrkg")
+
+[node name="Piviot" type="Node3D" parent="." unique_id=544466568 node_paths=PackedStringArray("Player_Controller", "Camera_Capture")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5606538, -0.15959668)
+script = ExtResource("3_i3pqv")
+Player_Controller = NodePath("..")
+Camera_Capture = NodePath("../Components/CaptureMouse")
+metadata/_custom_type_script = "uid://0kxkmkt4hmwp"
+
+[node name="Camera3D" type="Camera3D" parent="Piviot" unique_id=452833272]
+current = true
+
+[node name="Hand" type="Node3D" parent="Piviot/Camera3D" unique_id=1069094128 node_paths=PackedStringArray("Weapon_Model_Pearent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37207466, -0.18694085, -0.41577554)
+script = ExtResource("3_2hs0m")
+Weapon_Model_Pearent = NodePath(".")
+Weapons = Array[ExtResource("4_2hs0m")]([ExtResource("4_1jxqw"), SubResource("Resource_2hs0m")])
+metadata/_custom_type_script = "uid://jx21rlavh76x"
+
+[node name="RayCast3D" type="RayCast3D" parent="Piviot/Camera3D" unique_id=47666348]
+target_position = Vector3(0, 0, -15)
+
+[node name="Components" type="Node" parent="." unique_id=846694394]
+
+[node name="CaptureMouse" type="Node" parent="Components" unique_id=302223751]
+script = ExtResource("2_onrkg")
+metadata/_custom_type_script = "uid://bwcbrh4fiq4i7"

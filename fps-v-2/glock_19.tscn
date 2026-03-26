@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dn63hixukjagj"]
+
+[ext_resource type="ArrayMesh" uid="uid://c7t30run3c25m" path="res://Assets/Objects/Glock19.obj" id="1_p60da"]
+[ext_resource type="BoxMesh" uid="uid://ceaek15vc886" path="res://Reasources/Hand.tres" id="2_bi2um"]
+[ext_resource type="Material" uid="uid://dsk373n3pvyct" path="res://Reasources/Skin.tres" id="3_1sbtj"]
+
+[node name="Glock19" type="MeshInstance3D" unique_id=258161411]
+transform = Transform3D(-1.3113416e-08, 0, -0.29999998, 0, 0.29999998, 0, 0.29999998, 0, -1.3113416e-08, -0.06924355, 0.01594454, -0.06112075)
+mesh = ExtResource("1_p60da")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=511201887]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -1.1816878, 0.3389893, 0)
+target_position = Vector3(-15, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1591502540]
+transform = Transform3D(2.6608737, 0, -0.028369643, 0, 0.46777326, 0, 0.15957639, 0, 0.47305274, 1.3334162, -0.2617633, -0.02040829)
+mesh = ExtResource("2_bi2um")
+surface_material_override/0 = ExtResource("3_1sbtj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=380692661]
+transform = Transform3D(1.8103704, 0, -0.34784573, 0, 0.46777326, 0, 1.9565964, 0, 0.32184944, 0.8666442, -0.2617633, 0.9950796)
+mesh = ExtResource("2_bi2um")
+surface_material_override/0 = ExtResource("3_1sbtj")
